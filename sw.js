@@ -1,5 +1,5 @@
-const CACHE = 'pos-v2';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE = 'pos-v4';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
