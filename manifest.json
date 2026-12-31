@@ -1,9 +1,17 @@
 {
   "name": "Касса",
   "short_name": "Касса",
+  "description": "Учёт заказов без оплаты",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#14171c",
-  "theme_color": "#4f8cff",
-  "icons": []
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
