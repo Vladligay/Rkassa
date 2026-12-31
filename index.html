@@ -61,11 +61,12 @@
     display: none;
   }
   .product-tile .badge.show { display: block; }
-  .product-tile.empty-state {
-    grid-column: 1 / -1; background: transparent; border: 1px dashed var(--panel-2);
-    cursor: pointer; padding: 24px;
+  .product-tile.add-new {
+    border: 2px dashed var(--accent);
+    background: transparent;
   }
-  .product-tile.empty-state:active { transform: none; border-color: var(--accent); }
+  .product-tile.add-new .name { font-size: 26px; color: var(--accent); }
+  .product-tile.add-new .price { color: var(--accent); }
 
   #cartPanel {
     background: var(--panel); border-top: 2px solid var(--panel-2);
@@ -343,16 +344,7 @@ function showScreen(id) {
 
 function renderOrderGrid() {
   const grid = document.getElementById('orderGrid');
-  if (!menu.length) {
-    grid.innerHTML = `
-      <div class="product-tile empty-state" data-action="add-product">
-        <div class="name">Нет товаров</div>
-        <div class="price">Нажми, чтобы добавить первый</div>
-      </div>
-    `;
-    return;
-  }
-  grid.innerHTML = menu.map(p => {
+  const tiles = menu.map(p => {
     const qty = cart[p.id] || 0;
     return `
       <div class="product-tile" data-id="${p.id}">
@@ -362,6 +354,13 @@ function renderOrderGrid() {
       </div>
     `;
   }).join('');
+  const addTile = `
+    <div class="product-tile add-new" data-action="add-product">
+      <div class="name">+</div>
+      <div class="price">${menu.length ? 'Добавить товар' : 'Добавить первый'}</div>
+    </div>
+  `;
+  grid.innerHTML = tiles + addTile;
 }
 
 function renderCart() {
@@ -403,7 +402,10 @@ function renderCart() {
 document.getElementById('orderGrid').addEventListener('click', e => {
   const tile = e.target.closest('.product-tile');
   if (!tile) return;
-  if (tile.classList.contains('empty-state')) { openProductModal(); return; }
+  if (tile.dataset.action === 'add-product') {
+    openProductModal();
+    return;
+  }
   const id = Number(tile.dataset.id);
   cart[id] = (cart[id] || 0) + 1;
   renderOrderGrid();
@@ -522,6 +524,8 @@ productForm.onsubmit = async e => {
     toast('Товар добавлен');
   }
   closeProductModal();
+  productForm.reset();
+  document.getElementById('productId').value = '';
   menu = await dbGetAll('menu');
   renderMenu();
   renderOrderGrid();
