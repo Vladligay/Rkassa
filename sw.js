@@ -1,4 +1,4 @@
-const CACHE = 'pos-v1';
+const CACHE = 'pos-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
